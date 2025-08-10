@@ -1,0 +1,204 @@
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+background: url(https://images4.alphacoders.com/135/135538.jpeg) no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;    
+  align-items: flex-start;   
+  padding-top: 50px; 
+  min-height: 100vh;
+  margin: 0;
+  padding-left: 10px; 
+  padding-right: 10px;
+  box-sizing: border-box;
+}
+
+#welcomeGif, #deleteConfirmation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 240, 245, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.5s ease;
+}
+
+#deleteConfirmation {
+  display: none; 
+}
+
+#welcomeGif img, #deleteConfirmation img {
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px #ffb6c1;
+  animation: popIn 1s ease;
+}
+
+#welcomeText, #deleteText {
+  margin-top: 15px;
+  font-size: 3em;
+  font-weight: bold;
+  color: #ff1493;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-shadow: 0 0 5px #ff69b4;
+  animation: fadeInText 1s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { transform: scale(0.5); } to { transform: scale(1); } }
+@keyframes fadeInText { from { opacity: 0; } to { opacity: 1; } }
+
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 0 10px #ccc;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;  
+}
+
+.container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px #ff69b4;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input#taskInput {
+  flex-grow: 1;
+  display: block;
+  margin: 0;
+  padding: 10px;
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid #ff69b4;
+  font-size: 1em;
+  background-color: #ffe4f1;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+  background-color: #ff69b4;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+button#addTaskBtn {
+  flex-shrink: 0;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background-color: #ff1493;
+}
+
+
+ul#taskList {
+  list-style: none;
+  padding-left: 0;
+  text-align: left;
+}
+
+li.task-item {
+  background: #ffe4f1;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px #ffb6c1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px; 
+}
+
+li.task-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px #ff69b4;
+}
+
+li.task-item .task-text {
+  flex-grow: 1;
+  word-break: break-word; 
+}
+
+li.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0; 
+}
+
+.task-controls span {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.task-controls span:hover {
+  transform: scale(1.3);
+}
+
+#pagination-controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: #ff1493;
+  font-weight: bold;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-button {
+  display: block;
+  padding: 12px;
+  background-color: #ff69b4;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-button:hover {
+  transform: scale(1.05);
+  background-color: #ff1493;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #ff1493;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
